@@ -44,10 +44,25 @@ a{color:var(--gold)}
 .btn svg{width:17px;height:17px;flex:none}
 
 /* ---------- layout ---------- */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 430px;width:100%;gap:0;max-width:1500px;margin:0 auto}
+.layout{width:100%;max-width:1180px;margin:0 auto}
 .main{padding:clamp(16px,3vw,36px);min-width:0;max-width:100%}
-.side{border-left:1px solid var(--line);background:var(--panel)}
-.chat-wrap{position:sticky;top:69px;height:calc(100dvh - 69px);display:flex;flex-direction:column}
+.side{position:fixed;right:18px;bottom:18px;z-index:65;width:min(430px,calc(100vw - 24px));
+  height:min(720px,calc(100dvh - 36px));background:var(--panel);border:1px solid var(--line);
+  border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);
+  opacity:0;visibility:hidden;transform:translateY(18px) scale(.98);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.side.open{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.chat-wrap{height:100%;display:flex;flex-direction:column}
+.chat-fab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:55;display:inline-flex;align-items:center;gap:9px;padding:15px 22px;border-radius:999px;
+  background:linear-gradient(120deg,var(--fire),var(--fire2));color:#fff;font-weight:800;font-size:15px;
+  box-shadow:0 14px 34px rgba(0,0,0,.5);transition:bottom .35s ease,opacity .2s ease,transform .2s ease}
+.chat-fab svg{width:21px;height:21px;flex:none}
+.chat-fab .fab-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(55,214,122,.3);flex:none}
+body.has-cart .chat-fab{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.chat-open .chat-fab{opacity:0;pointer-events:none;transform:translateY(10px)}
+.chat-close{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:16px;margin-left:10px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;border-radius:26px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end}
@@ -106,33 +121,6 @@ a{color:var(--gold)}
 .step h3{font-size:17px;margin-bottom:6px}
 .step p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0}
 
-/* ---------- automation (n8n / Make) ---------- */
-.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin-bottom:18px}
-.flow .node{flex:1 1 130px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
-  padding:15px 14px;text-align:center}
-.flow .node b{display:block;font-size:14.5px;margin-bottom:4px}
-.flow .node span{font-size:12px;color:var(--muted);line-height:1.45;display:block}
-.flow .node .ic{font-size:22px;display:block;margin-bottom:7px}
-.flow .arr{align-self:center;color:var(--gold);font-size:19px;padding:0 7px;flex:none}
-.auto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
-.auto-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.auto-card h3{font-size:21px;margin-bottom:4px}
-.auto-card .sub2{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.auto-card ol{margin:14px 0 18px;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.75}
-.auto-card ol b{color:var(--ink)}
-.auto-card code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12px;color:var(--gold);word-break:break-all}
-.auto-btns{display:flex;gap:10px;flex-wrap:wrap}
-.hook-box{background:var(--panel);border:1px solid var(--gold);border-radius:var(--radius);padding:20px;margin-top:16px}
-.hook-box h3{font-size:19px;margin-bottom:6px}
-.hook-box p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 14px}
-.hook-row{display:flex;gap:10px;flex-wrap:wrap}
-.hook-row input{flex:1 1 260px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:999px;
-  color:var(--ink);padding:12px 18px;font-size:14px;outline:none;min-height:48px}
-.hook-row input:focus{border-color:var(--gold)}
-.hook-status{font-size:13px;margin-top:11px;color:var(--muted)}
-.hook-status.ok{color:var(--green)}
-.payload{background:#100b07;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;
-  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.65;color:#f3e2c8;white-space:pre-wrap;word-break:break-word;max-width:100%}
 footer{margin-top:52px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:13.5px;
   display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;line-height:1.7}
 
@@ -251,10 +239,6 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:22px;color:v
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:1020px){
-  .layout{grid-template-columns:minmax(0,1fr)}
-  .side{min-width:0;max-width:100%}
-  .side{border-left:0;border-top:1px solid var(--line)}
-  .chat-wrap{position:static;height:78dvh;min-height:540px}
   .open-pill{display:none}
   .hero{min-height:400px}
 }
@@ -274,6 +258,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:22px;color:v
   .add{padding:8px 13px}
   .hero-stats{gap:18px}
   .hero .tag{font-size:10.5px;letter-spacing:.09em}
+  .side{right:0;left:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}
+  .chat-fab{right:14px;padding:14px 19px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
@@ -353,82 +339,6 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:22px;color:v
       </div>
     </section>
 
-    <section class="sec" id="automation">
-      <div class="sec-head">
-        <div><h2>Yehi system n8n / Make.com par</h2>
-        <p>Chatbot order confirm karte hi data webhook se automation mein jata hai — sheet mein save, restaurant ko WhatsApp, customer ko confirmation. Neeche ready setup hai.</p></div>
-      </div>
-
-      <div class="flow">
-        <div class="node"><span class="ic">💬</span><b>Chatbot / Call</b><span>Customer order deta hai, naam + number + address</span></div>
-        <div class="arr">→</div>
-        <div class="node"><span class="ic">🪝</span><b>Webhook</b><span>Order ka data JSON mein receive hota hai</span></div>
-        <div class="arr">→</div>
-        <div class="node"><span class="ic">📋</span><b>Google Sheet</b><span>Har order ek row mein save — record tayyar</span></div>
-        <div class="arr">→</div>
-        <div class="node"><span class="ic">📲</span><b>WhatsApp</b><span>Restaurant ko foran order ki khabar</span></div>
-        <div class="arr">→</div>
-        <div class="node"><span class="ic">✅</span><b>Confirmation</b><span>Customer ko order number + time</span></div>
-      </div>
-
-      <div class="auto-grid">
-        <div class="auto-card">
-          <span class="sub2">Option 1 · Zyada control, sasta</span>
-          <h3>n8n par banayen</h3>
-          <ol>
-            <li>Neeche se <b>ready workflow file</b> download karein.</li>
-            <li>n8n mein <b>Workflows → Import from File</b> se ye file kholein.</li>
-            <li><b>Google Sheets</b> node mein apna account connect karke sheet select karein.</li>
-            <li><b>WhatsApp</b> wale HTTP node mein restaurant ka number lagayen.</li>
-            <li>Workflow <b>Active</b> karein — Webhook node ka URL chatbot mein lag jayega.</li>
-          </ol>
-          <div class="auto-btns">
-            <button class="btn btn-fire" onclick="downloadN8n()">n8n workflow download karein</button>
-          </div>
-        </div>
-
-        <div class="auto-card">
-          <span class="sub2">Option 2 · Asaan, bina code</span>
-          <h3>Make.com par banayen</h3>
-          <ol>
-            <li>Make.com mein <b>new Scenario</b> banayen.</li>
-            <li>Pehla module <b>Webhooks → Custom webhook</b> lagayen, URL copy karein.</li>
-            <li>Doosra module <b>Google Sheets → Add a Row</b> — order ki fields map karein.</li>
-            <li>Teesra module <b>HTTP / WhatsApp</b> — restaurant ko message bhejein.</li>
-            <li>Scenario <b>ON</b> karein aur webhook URL chatbot ko dein.</li>
-          </ol>
-          <div class="auto-btns">
-            <button class="btn btn-fire" onclick="downloadMake()">Make.com steps download karein</button>
-            <button class="btn btn-ghost" onclick="copyPayload()">Order data copy karein</button>
-          </div>
-        </div>
-      </div>
-
-      <p style="color:var(--muted);font-size:13.5px;margin:18px 0 0">Order confirm hote hi chatbot ye data bhejta hai — n8n aur Make dono mein yehi fields map hongi:</p>
-      <div class="payload" id="payloadBox">{
-  "order_ref": "ZB-4821",
-  "customer_name": "Ali Raza",
-  "phone": "03001234567",
-  "address": "House 12, Block C, Gulberg, Lahore",
-  "items": "2 x Zinger Burger, 1 x Loaded Fries",
-  "subtotal": 1320,
-  "delivery_fee": 150,
-  "total": 1470,
-  "payment": "Cash on Delivery",
-  "status": "New Order"
-}</div>
-
-      <div class="hook-box">
-        <h3><span class="dot" style="display:inline-block;vertical-align:middle;margin-right:8px"></span>Automation connected hai — Make.com</h3>
-        <p>Make.com ka webhook pehle se connect hai. Chat ya call se jo order confirm hoga, us ka data foran isi automation ko bheja jayega — sheet mein save aur restaurant ko WhatsApp wahan se hoga. Neeche wala test order bhi isi webhook par jayega.</p>
-        <div class="hook-row">
-          <input id="webhookUrl" type="url" value="https://hook.eu1.make.com/••••••••••••" placeholder="https://…/webhook/zaiqa-bites-order" autocomplete="off" aria-label="Make.com webhook (connected, masked)">
-          <button class="btn btn-fire" onclick="connectWebhook()">Connect karein</button>
-          <button class="btn btn-ghost" onclick="testWebhook()">Test order bhejein</button>
-        </div>
-        <div class="hook-status ok" id="hookStatus">✓ Connected — Make.com webhook tayyar hai. Har confirm order seedha automation ko bheja jayega.</div>
-      </div>
-    </section>
 
     <footer>
       <div><b style="color:var(--ink)">Zaiqa Bites</b><br>Main Boulevard, Gulberg, Lahore<br>Rozana 12 PM – 2 AM</div>
@@ -438,7 +348,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:22px;color:v
   </main>
 
   <!-- ================= RIGHT: chatbot ================= -->
-  <aside class="side" id="chatSection">
+  <aside class="side" id="chatSection" aria-hidden="true" aria-label="Zaiqa Assistant chat">
     <div class="chat-wrap">
       <div class="chat-head">
         <div class="avatar">Z</div>
@@ -447,6 +357,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:22px;color:v
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
           Call
         </button>
+        <button class="chat-close" onclick="closeChat()" aria-label="Chat band karein">✕</button>
       </div>
       <div class="msgs" id="msgs"></div>
       <div class="chips" id="chips"></div>
@@ -462,6 +373,12 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding-top:22px;color:v
     </div>
   </aside>
 </div>
+
+<!-- chat button: chatbot shuru mein band rehta hai, ye dabane par khulta hai -->
+<button class="chat-fab" id="chatFab" onclick="openChat()" aria-label="Chat kholein aur order karein">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+  <span>Chat mein order karein</span><span class="fab-dot"></span>
+</button>
 
 <!-- cart -->
 <button class="cart-bar" id="cartBar" onclick="openCart()"><span id="cartBarText">Cart dekhein</span><span>→</span></button>
@@ -581,6 +498,7 @@ function addToCart(id,qty,announce){
 function setQty(id,q){ if(q<=0)delete cart[id]; else cart[id]=q; renderCart(); }
 function renderCart(){
   var c=cartCount(), bar=$('cartBar');
+  document.body.classList.toggle('has-cart',c>0);
   if(c>0){bar.classList.add('show');$('cartBarText').textContent=c+' item · '+rs(subtotal()+deliveryFee())+' — Cart dekhein';}
   else bar.classList.remove('show');
   var ids=Object.keys(cart);
@@ -607,10 +525,17 @@ function closeCart(){$('drawer').classList.remove('open')}
 function checkout(){
   closeCart();
   if(!cartCount())return;
-  focusChat(null);
+  startCheckout();
+}
+function startCheckout(){
+  cancelGreeting();
+  if(!inCall)focusChat(null);
   stage='name';
-  botSay('Zabardast choice! Aap ka order:\n'+cartLines()+'\nTotal: <b>'+rs(subtotal()+deliveryFee())+'</b> (cash on delivery)\n\nBas apna <b>naam</b> bata dein, order confirm kar deta hoon.');
   setChips([]);
+  botSay('Zabardast choice! Aap ka order:\n'+cartLines()
+    +'\nDelivery: '+(deliveryFee()===0?'FREE':rs(deliveryFee()))
+    +'\nTotal: <b>'+rs(subtotal()+deliveryFee())+'</b> (cash on delivery)'
+    +'\n\nBas apna <b>naam</b> bata dein, order confirm kar deti hoon.',[]);
 }
 function cartLines(){
   return Object.keys(cart).map(function(id){
@@ -644,10 +569,32 @@ function setChips(list){
 }
 var DEFAULT_CHIPS=['Menu dikhayen','Deals kya hain?','2 Zinger Burger chahiye','Delivery kitni dair mein?'];
 function quickSend(text){ focusChat(null); handleUser(text); }
+var chatOpenedOnce=false, greetingTimer=null;
+function cancelGreeting(){if(greetingTimer){clearTimeout(greetingTimer);greetingTimer=null;}}
+function openChat(){
+  var p=$('chatSection');
+  p.classList.add('open'); p.setAttribute('aria-hidden','false');
+  document.body.classList.add('chat-open');
+  if(!chatOpenedOnce){
+    chatOpenedOnce=true;
+    if(!$('msgs').children.length){
+      greetingTimer=setTimeout(function(){
+        greetingTimer=null;
+        if(p.classList.contains('open')&&stage==='idle'&&!$('msgs').children.length)
+          botSay('Assalam-o-Alaikum! Main <b>Zaiqa Assistant</b> hoon. Yahan chat mein order kar sakte hain, ya oopar <b>Call</b> daba kar bol kar bhi.\n\nMasalan likhein: <b>“2 Zinger Burger aur 1 Loaded Fries chahiye”</b>',DEFAULT_CHIPS);
+      },350);
+    }
+  }
+  if(window.innerWidth>640)setTimeout(function(){$('chatInput').focus()},280);
+}
+function closeChat(){
+  var p=$('chatSection');
+  p.classList.remove('open'); p.setAttribute('aria-hidden','true');
+  document.body.classList.remove('chat-open');
+}
 function focusChat(prefill){
-  if(window.innerWidth<=1020)$('chatSection').scrollIntoView({behavior:'smooth'});
-  if(prefill){$('chatInput').value=prefill;}
-  setTimeout(function(){$('chatInput').focus()},window.innerWidth<=1020?450:0);
+  openChat();
+  if(prefill)$('chatInput').value=prefill;
 }
 $('composer').addEventListener('submit',function(e){
   e.preventDefault();
@@ -683,31 +630,67 @@ function findItems(text){
 }
 function has(t,words){return words.some(function(w){return t.indexOf(w)>-1})}
 
+/* Call par Urdu bolne se transcript Urdu script mein aata hai — dimagh ke liye
+   use Roman mein badal lete hain, screen par asal alfaaz hi dikhte hain. */
+var URDU_TO_ROMAN=[
+ ['السلام علیکم','assalam-o-alaikum'],['وعلیکم السلام','wa-alaikum-assalam'],
+ ['زنگر برگر','zinger burger'],['بیف سمیش برگر','beef smash burger'],
+ ['چکن ٹکا پیزا','chicken tikka pizza'],['چکن بروسٹ','chicken broast'],
+ ['لوڈڈ فرائز','loaded fries'],['چکن پراٹھا رول','chicken paratha roll'],
+ ['دوست ڈیل','dost deal'],['فیملی فیسٹ','family feast'],['اسٹوڈنٹ ڈیل','student deal'],
+ ['کولڈ ڈرنک','cold drink'],['چیک آؤٹ','checkout'],['جاز کیش','jazzcash'],
+ ['ایزی پیسہ','easypaisa'],['کتنے کا','kitne ka'],['ایڈریس کیا','address kya'],
+ ['زنگر','zinger'],['برگر','burger'],['پیزا','pizza'],['بروسٹ','broast'],
+ ['فرائز','fries'],['پراٹھا','paratha'],['رول','roll'],['ڈیلز','deals'],['ڈیل','deal'],
+ ['ڈرنک','drink'],['کوک','coke'],['سپرائٹ','sprite'],['فانٹا','fanta'],
+ ['مینیو','menu'],['آرڈر','order'],['ڈیلیوری','delivery'],['قیمت','price'],
+ ['کتنا','kitna'],['کتنے','kitne'],['کتنی','kitni'],['ٹوٹل','total'],['بل','bill'],
+ ['کارٹ','cart'],['کہاں','kahan'],['اسٹیٹس','status'],['ٹریک','track'],
+ ['سلام','salam'],['شکریہ','shukriya'],['بھوک','bhook'],['آفر','offer'],
+ ['رعایت','discount'],['لوکیشن','location'],['پیمنٹ','payment'],['کیش','cash'],
+ ['کھلا','khula'],['بند','band'],['ہاں','haan'],['جی','ji'],['نہیں','nahi'],
+ ['کینسل','cancel'],['کنفرم','confirm'],['ٹھیک','theek'],['اوکے','ok'],
+ ['چاہیے','chahiye'],['مجھے','mujhe'],['ایک','ek'],['دو','do'],['تین','teen'],
+ ['چار','char'],['پانچ','paanch'],['چھ','cheh']
+];
+function normalizeUrdu(text){
+  var t=text.replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)})
+            .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});
+  URDU_TO_ROMAN.forEach(function(pair){ t=t.split(pair[0]).join(' '+pair[1]+' '); });
+  return t;
+}
 function handleUser(raw){
   var text=raw.trim(); if(!text)return;
   addMsg(text.replace(/</g,'&lt;'),'me');
   if(inCall)addMsg(text.replace(/</g,'&lt;'),'me','callTranscript');
-  var t=text.toLowerCase();
+  var t=normalizeUrdu(text).toLowerCase();
 
+  cancelGreeting();
   /* checkout stages first */
+  if((stage==='name'||stage==='phone'||stage==='address')
+     &&['menu dikhayen','deals kya hain?','checkout karein','menu','deals'].indexOf(t.trim())>-1){
+    var ask=stage==='name'?'apna <b>naam</b>':(stage==='phone'?'apna <b>mobile number</b>':'apna <b>delivery address</b>');
+    botSay('Order confirm karne ke liye pehle '+ask+' bata dein.',[]);
+    return;
+  }
   if(stage==='name'){
-    if(text.length<2){botSay('Naam thoda sa wazeh likh dein, please.');return}
+    if(text.length<2){botSay('Naam thoda sa wazeh likh dein, please.',[]);return}
     customer.name=text; stage='phone';
-    botSay('Shukriya <b>'+customer.name+'</b>! Ab apna <b>mobile number</b> bata dein (masalan 03XX-XXXXXXX), taake rider rabta kar sake.');
+    botSay('Shukriya <b>'+customer.name+'</b>! Ab apna <b>mobile number</b> bata dein (masalan 03XX-XXXXXXX), taake rider rabta kar sake.',[]);
     return;
   }
   if(stage==='phone'){
-    var digits=text.replace(/\D/g,'');
+    var digits=t.replace(/\D/g,'');
     if(digits.length===12&&digits.indexOf('92')===0)digits='0'+digits.slice(2);
     if(!/^03\d{9}$/.test(digits)){
-      botSay('Ye number theek nahi lag raha. 11 digit ka mobile number likhein, masalan <b>0300-1234567</b>.');return;
+      botSay('Ye number theek nahi lag raha. 11 digit ka mobile number likhein, masalan <b>0300-1234567</b>.',[]);return;
     }
     customer.phone=digits; stage='address';
-    botSay('Note kar liya: <b>'+digits+'</b>. Ab <b>delivery address</b> bata dein — ghar number, gali/block aur area.');
+    botSay('Note kar liya: <b>'+digits+'</b>. Ab <b>delivery address</b> bata dein — ghar number, gali/block aur area.',[]);
     return;
   }
   if(stage==='address'){
-    if(text.length<8){botSay('Address thoda tafseel se likh dein — ghar number aur area zaroor shamil karein.');return}
+    if(text.length<8){botSay('Address thoda tafseel se likh dein — ghar number aur area zaroor shamil karein.',[]);return}
     customer.address=text; stage='confirm';
     botSay('Sab tayyar hai! Confirm kar dein:\n\n'+cartLines()
       +'\nDelivery: '+(deliveryFee()===0?'FREE':rs(deliveryFee()))
@@ -733,10 +716,7 @@ function handleUser(raw){
   /* intents */
   if(has(t,['checkout','order confirm','bill','total kitna','cart'])){
     if(!cartCount()){botSay('Cart abhi khaali hai. Pehle kuch add karein — masalan likhein: <b>2 Zinger Burger</b>',DEFAULT_CHIPS);return}
-    stage='name';
-    botSay('Aap ka order:\n'+cartLines()+'\nDelivery: '+(deliveryFee()===0?'FREE':rs(deliveryFee()))
-      +'\n<b>Total: '+rs(subtotal()+deliveryFee())+'</b>\n\nConfirm karne ke liye apna <b>naam</b> bata dein.');
-    setChips([]); return;
+    startCheckout(); return;
   }
   if(has(t,['track','kahan hai','kab aye ga','kab aayega','status','pohcha','pahuncha'])){
     if(lastOrder){
@@ -746,7 +726,7 @@ function handleUser(raw){
     }
     return;
   }
-  var found=findItems(text);
+  var found=findItems(t);
   if(found.length){
     found.forEach(function(f){addToCart(f.id,f.qty,false)});
     var lines=found.map(function(f){return f.qty+' × '+item(f.id).name+' ('+rs(item(f.id).price*f.qty)+')'}).join('\n');
@@ -801,7 +781,7 @@ function handleUser(raw){
       ['Zinger Burger add karein','Dost Deal','Menu dikhayen']);
     return;
   }
-  botSay('Samajh gaya! Main order lene mein madad kar sakta hoon. Item ka naam likhein — masalan <b>“2 Zinger Burger”</b> — ya neeche se choose karein.',DEFAULT_CHIPS);
+  botSay('Maaf karein, ye samajh nahi aya. Main order lene mein madad kar sakti hoon. Item ka naam likhein — masalan <b>“2 Zinger Burger”</b> — ya neeche se choose karein.',DEFAULT_CHIPS);
 }
 
 function placeOrder(){
@@ -828,7 +808,6 @@ function placeOrder(){
     subtotal:subtotal(),delivery_fee:deliveryFee(),total:lastOrder.total,
     payment:'Cash on Delivery',status:'New Order'
   };
-  $('payloadBox').textContent=JSON.stringify(payload,null,2);
   sendToWebhook(payload);
   cart={}; stage='idle'; customer={name:'',phone:'',address:''};
   renderCart();
@@ -837,17 +816,120 @@ function placeOrder(){
 /* ================= voice ================= */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 var recog=null, listening=false;
+/* Calling ki language Urdu hai aur poori call mein sirf EK hi female voice
+   istemal hoti hai: pehli dafa jo voice chuni jaye, wahi lock ho jati hai
+   aur har jawab mein wahi bolti hai — beech mein badalti nahi.
+   Urdu female na mile to qareebi female voice (Hindi) chuni jati hai,
+   warna jo ek voice mile wahi lock reh jati hai. */
+var lockedVoice=null;
+var FEMALE_NAMES=['female','uzma','gul','zoya','amina','fatima','ayesha','maryam','sana','hira','noor',
+  'اردو','swara','kalpana','lekha','heera','priya','veena','neerja','ananya','kavya','shruti','divya',
+  'हिन्दी','हिंदी','zira','aria','jenny','sonia','samantha','karen','moira','tessa','fiona'];
+function voiceScore(v){
+  var name=(v.name||'').toLowerCase(), lang=(v.lang||'').toLowerCase();
+  var female=FEMALE_NAMES.some(function(n){return name.indexOf(n)>-1});
+  var score=0;
+  if(lang.indexOf('ur')===0)score+=70;
+  else if(lang.indexOf('hi')===0)score+=55;
+  if(female)score+=45;
+  if(v.default)score+=5;
+  return score;
+}
+function pickVoice(){
+  if(lockedVoice)return lockedVoice;
+  if(!window.speechSynthesis)return null;
+  var voices=speechSynthesis.getVoices();
+  if(!voices||!voices.length)return null;
+  var best=voices[0], bs=voiceScore(best);
+  voices.forEach(function(v){var sc=voiceScore(v); if(sc>bs){bs=sc;best=v;}});
+  lockedVoice=best;
+  return lockedVoice;
+}
+function ensureVoice(cb){
+  if(!window.speechSynthesis){cb();return;}
+  if(pickVoice()){cb();return;}
+  var done=false;
+  function finish(){if(done)return;done=true;pickVoice();cb();}
+  speechSynthesis.onvoiceschanged=function(){if(pickVoice())finish();};
+  setTimeout(finish,1500);
+}
+/* Urdu voice Roman alfaaz theek nahi parhti, is liye bolne ke liye jumlay
+   Urdu script mein badal diye jate hain (screen par Roman hi dikhta hai).
+   Agar fallback Hindi/English female voice ho to Roman hi bola jata hai. */
+var ROMAN_URDU={
+ 'assalam-o-alaikum':'السلام علیکم','wa-alaikum-assalam':'وعلیکم السلام',
+ 'zaiqa':'ذائقہ','bites':'بائٹس','zinger':'زنگر','burger':'برگر','burgers':'برگر',
+ 'pizza':'پیزا','broast':'بروسٹ','chicken':'چکن','tikka':'ٹکا','beef':'بیف','smash':'سمیش',
+ 'loaded':'لوڈڈ','fries':'فرائز','paratha':'پراٹھا','roll':'رول','cold':'کولڈ',
+ 'drink':'ڈرنک','drinks':'ڈرنکس','dost':'دوست','family':'فیملی','feast':'فیسٹ',
+ 'student':'اسٹوڈنٹ','deal':'ڈیل','deals':'ڈیلز','large':'لارج','medium':'میڈیم',
+ 'pcs':'پیس','ml':'ایم ایل','zb':'زیڈ بی','pm':'پی ایم','am':'اے ایم','dha':'ڈی ایچ اے',
+ 'gulberg':'گلبرگ','lahore':'لاہور','boulevard':'بلیوارڈ','model':'ماڈل','town':'ٹاؤن',
+ 'johar':'جوہر','garden':'گارڈن','areas':'ایریاز','area':'ایریا','block':'بلاک',
+ 'gali':'گلی','ghar':'گھر','address':'ایڈریس','number':'نمبر','mobile':'موبائل',
+ 'naam':'نام','apna':'اپنا','bas':'بس','total':'ٹوٹل','cash':'کیش','delivery':'ڈیلیوری',
+ 'free':'فری','charges':'چارجز','checkout':'چیک آؤٹ','cart':'کارٹ','menu':'مینیو',
+ 'item':'آئٹم','items':'آئٹمز','order':'آرڈر','kitchen':'کچن','rider':'رائیڈر',
+ 'call':'کال','chat':'چیٹ','status':'اسٹیٹس','location':'لوکیشن','timing':'ٹائمنگ',
+ 'open':'اوپن','payment':'پیمنٹ','jazzcash':'جاز کیش','easypaisa':'ایزی پیسہ',
+ 'choice':'چوائس','note':'نوٹ','digit':'ڈجٹ','please':'پلیز','confirm':'کنفرم',
+ 'cancel':'کینسل','offer':'آفر','discount':'ڈسکاؤنٹ','sasta':'سستا','khayenge':'کھائیں گے',
+ 'khana':'کھانا','garam':'گرم','pohanch':'پہنچ','jayega':'جائے گا','jayegi':'جائے گی',
+ 'gayi':'گئی','gaya':'گیا','chuka':'چکا','chala':'چلا','nikal':'نکل','raste':'راستے',
+ 'andazan':'اندازاً','minute':'منٹ','raat':'رات','rozana':'روزانہ','tak':'تک',
+ 'hoti':'ہوتی','hota':'ہوتا','hai':'ہے','hain':'ہیں','ho':'ہو','hoon':'ہوں','hum':'ہم',
+ 'main':'میں','aap':'آپ','meri':'میری','hamara':'ہمارا','ye':'یہ','jo':'جو','kya':'کیا',
+ 'kaunsi':'کونسی','kahan':'کہاں','kab':'کب','kitna':'کتنا','kitne':'کتنے','kitni':'کتنی',
+ 'aur':'اور','ya':'یا','bhi':'بھی','hi':'ہی','to':'تو','se':'سے','par':'پر','ko':'کو',
+ 'ka':'کا','ki':'کی','ke':'کے','mein':'میں','liye':'لیے','wala':'والا','wali':'والی',
+ 'sab':'سب','koi':'کوئی','kuch':'کچھ','pehle':'پہلے','abhi':'ابھی','ab':'اب','jab':'جب',
+ 'dil':'دل','kare':'کرے','karein':'کریں','karoon':'کروں','kar':'کر','deta':'دیتا',
+ 'deti':'دیتی','diya':'دیا','dein':'دیں','dijiye':'دیجیے','bata':'بتا','bataiye':'بتائیے',
+ 'likh':'لکھ','likhein':'لکھیں','choose':'چوز','add':'ایڈ','chahiye':'چاہیے','lein':'لیں',
+ 'sake':'سکے','sakte':'سکتے','sakti':'سکتی','madad':'مدد','samajh':'سمجھ','hazir':'حاضر',
+ 'khush':'خوش','amdeed':'آمدید','shukriya':'شکریہ','bohat':'بہت','pasand':'پسند',
+ 'aye':'آئے','doston':'دوستوں','neeche':'نیچے','waisa':'ویسا','khatam':'ختم',
+ 'jaari':'جاری','rakh':'رکھ','yahin':'یہیں','tabdeeli':'تبدیلی','haan':'ہاں',
+ 'theek':'ٹھیک','nahi':'نہیں','wazeh':'واضح','thoda':'تھوڑا','sa':'سا','lag':'لگ',
+ 'raha':'رہا','rahi':'رہی','tayyar':'تیار','mubarak':'مبارک','poochna':'پوچھنا',
+ 'bhej':'بھیج','doon':'دوں','chal':'چل','jata':'جاتا','rabta':'رابطہ','masalan':'مثلاً',
+ 'taake':'تاکہ','oopar':'اوپر','lekin':'لیکن','bilkul':'بالکل','qeematein':'قیمتیں',
+ 'bikne':'بکنے','zyada':'زیادہ','sifarish':'سفارش','bhook':'بھوک','khula':'کھلا',
+ 'band':'بند','dair':'دیر','shuru':'شروع','zabardast':'زبردست','lene':'لینے',
+ 'on':'آن','ek':'ایک','do':'دو','teen':'تین','char':'چار','paanch':'پانچ',
+ 'aaj':'آج','assistant':'اسسٹنٹ','bol':'بول','daba':'دبا','ga':'گا','hua':'ہوا',
+ 'karne':'کرنے','khaali':'خالی','kiya':'کیا','liya':'لیا','shamil':'شامل',
+ 'tafseel':'تفصیل','yahan':'یہاں','zaroor':'ضرور','maaf':'معاف','aya':'آیا','ye':'یہ'
+};
+function speechText(text,voice){
+  var s=text.replace(/(\b03\d{2})-(\d{7}\b)/g,function(m,a,b){return (a+b).split('').join(' ')})
+    .replace(/•/g,' ').replace(/×/g,' ')
+    .replace(/(\d)\s*[–—-]\s*(\d)/g,'$1 se $2')
+    .replace(/\+/g,' aur ')
+    .replace(/[()]/g,' ')
+    .replace(/\b\d{7,}\b/g,function(m){return m.split('').join(' ')});
+  var urdu=voice&&voice.lang&&voice.lang.toLowerCase().indexOf('ur')===0;
+  if(urdu){
+    s=s.replace(/Rs\s*([\d,]+)/gi,'$1 روپے');
+    s=s.replace(/[A-Za-z][A-Za-z-]*/g,function(w){
+      return ROMAN_URDU[w.toLowerCase()]||w;
+    });
+  }else{
+    s=s.replace(/Rs\s*([\d,]+)/gi,'$1 rupay');
+  }
+  return s.split('\n').map(function(x){return x.trim()}).filter(Boolean).join('. ')
+    .replace(/\.\s*\./g,'.').replace(/\s+/g,' ').trim();
+}
 function speak(text){
   if(muted||!window.speechSynthesis)return;
   speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text);
-  u.lang='ur-PK'; u.rate=1.02;
-  var voices=speechSynthesis.getVoices();
-  var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf('ur')===0})[0]
-      ||voices.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf('hi')===0})[0];
-  if(v)u.voice=v;
+  var voice=pickVoice();
+  var u=new SpeechSynthesisUtterance(speechText(text,voice));
+  u.lang=voice&&voice.lang?voice.lang:'ur-PK';
+  if(voice)u.voice=voice;
+  u.rate=1; u.pitch=1;
   var cs=$('callScreen');
-  u.onstart=function(){cs.classList.add('speaking'); if(inCall)$('callStatus').textContent='Assistant bol raha hai…'};
+  u.onstart=function(){cs.classList.add('speaking'); if(inCall)$('callStatus').textContent='Assistant bol rahi hai…'};
   u.onend=function(){
     cs.classList.remove('speaking');
     if(inCall)$('callStatus').textContent='Bolne ke liye mic wala button dabayein · '+fmtTime(callSecs);
@@ -863,7 +945,7 @@ function listenOnce(onDone){
   $('micBtn').classList.add('listening');
   $('talkBtn').classList.add('on');
   $('callScreen').classList.add('listening');
-  if(inCall)$('callStatus').textContent='Sun raha hoon… boliye';
+  if(inCall)$('callStatus').textContent='Sun rahi hoon… boliye';
   recog.onresult=function(e){
     var said=e.results[0][0].transcript;
     cleanupListen();
@@ -902,10 +984,13 @@ function startCall(){
   },1000);
   setTimeout(function(){
     if(!inCall)return;
-    var greet='Assalam-o-Alaikum! Zaiqa Bites mein khush amdeed. Main aap ka order lene ke liye hazir hoon. Kya khayenge aaj — burger, pizza ya broast?';
-    addMsg(greet,'bot','callTranscript');
-    speak(greet);
-    if(!SR)$('callStatus').textContent='Mic is browser mein nahi chal raha — neeche likh kar order karein';
+    ensureVoice(function(){
+      if(!inCall)return;
+      var greet='Assalam-o-Alaikum! Zaiqa Bites mein khush amdeed. Main aap ka order lene ke liye hazir hoon. Kya khayenge aaj — burger, pizza ya broast?';
+      addMsg(greet,'bot','callTranscript');
+      speak(greet);
+      if(!SR)$('callStatus').textContent='Mic is browser mein nahi chal raha — neeche likh kar order karein';
+    });
   },900);
 }
 function talkTap(){
@@ -939,167 +1024,25 @@ $('callTypeForm').addEventListener('submit',function(e){
   $('callInput').value=''; handleUser(v);
 });
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape'){closeCart(); if(inCall)endCall();}
+  if(e.key==='Escape'){ if(inCall)endCall(); else if($('drawer').classList.contains('open'))closeCart(); else closeChat(); }
 });
 
-/* ================= n8n / Make downloads ================= */
-function downloadFile(name,content,type){
-  var blob=new Blob([content],{type:type||'application/json'});
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download=name;
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
-  toast(name+' download ho gayi');
-}
-function downloadN8n(){
-  var wf={
-    name:'Zaiqa Bites — Fast Food Order Automation',
-    nodes:[
-      {parameters:{httpMethod:'POST',path:'zaiqa-bites-order',responseMode:'responseNode',options:{}},
-       id:'a1',name:'Order Webhook (Chatbot se)',type:'n8n-nodes-base.webhook',typeVersion:2,position:[240,300],webhookId:'zaiqa-bites-order'},
-      {parameters:{operation:'append',documentId:{__rl:true,value:'',mode:'list',cachedResultName:'APNI GOOGLE SHEET SELECT KAREIN'},
-        sheetName:{__rl:true,value:'gid=0',mode:'list',cachedResultName:'Orders'},
-        columns:{mappingMode:'defineBelow',value:{
-          'Order Ref':'={{ $json.body.order_ref }}','Customer':'={{ $json.body.customer_name }}',
-          'Phone':'={{ $json.body.phone }}','Address':'={{ $json.body.address }}',
-          'Items':'={{ $json.body.items }}','Total':'={{ $json.body.total }}',
-          'Payment':'={{ $json.body.payment }}','Status':'={{ $json.body.status }}'},
-          matchingColumns:[],schema:[]},options:{}},
-       id:'a2',name:'Google Sheet mein order save karein',type:'n8n-nodes-base.googleSheets',typeVersion:4.5,position:[520,300]},
-      {parameters:{method:'POST',url:'https://graph.facebook.com/v21.0/APNA_PHONE_NUMBER_ID/messages',
-        sendHeaders:true,headerParameters:{parameters:[{name:'Authorization',value:'Bearer APNA_WHATSAPP_TOKEN'}]},
-        sendBody:true,contentType:'json',specifyBody:'json',
-        jsonBody:'={\n  "messaging_product": "whatsapp",\n  "to": "923001234567",\n  "type": "text",\n  "text": { "body": "Naya order {{ $json.body.order_ref }}: {{ $json.body.items }} — Total Rs {{ $json.body.total }}. {{ $json.body.customer_name }}, {{ $json.body.phone }}, {{ $json.body.address }}" }\n}',
-        options:{}},
-       id:'a3',name:'Restaurant ko WhatsApp bhejein',type:'n8n-nodes-base.httpRequest',typeVersion:4.2,position:[800,300]},
-      {parameters:{respondWith:'json',responseBody:'={ "success": true, "message": "Order mil gaya", "order_ref": "{{ $json.body.order_ref }}" }',options:{}},
-       id:'a4',name:'Chatbot ko jawab dein',type:'n8n-nodes-base.respondToWebhook',typeVersion:1.1,position:[1080,300]}
-    ],
-    connections:{
-      'Order Webhook (Chatbot se)':{main:[[{node:'Google Sheet mein order save karein',type:'main',index:0}]]},
-      'Google Sheet mein order save karein':{main:[[{node:'Restaurant ko WhatsApp bhejein',type:'main',index:0}]]},
-      'Restaurant ko WhatsApp bhejein':{main:[[{node:'Chatbot ko jawab dein',type:'main',index:0}]]}
-    },
-    settings:{executionOrder:'v1'},
-    pinData:{'Order Webhook (Chatbot se)':[{json:{body:{
-      order_ref:'ZB-4821',customer_name:'Ali Raza',phone:'03001234567',
-      address:'House 12, Block C, Gulberg, Lahore',
-      items:'2 x Zinger Burger, 1 x Loaded Fries',
-      subtotal:1320,delivery_fee:150,total:1470,
-      payment:'Cash on Delivery',status:'New Order'}}}]}
-  };
-  downloadFile('zaiqa-bites-n8n-workflow.json',JSON.stringify(wf,null,2));
-}
-function downloadMake(){
-  var txt=[
-    'ZAIQA BITES — FAST FOOD ORDER AUTOMATION (Make.com)',
-    '====================================================',
-    '',
-    'STEP 1: Make.com mein login karke "Create a new scenario" dabayen.',
-    '',
-    'STEP 2: Pehla module lagayen: Webhooks -> Custom webhook.',
-    '        "Add" karke naam dein: zaiqa-bites-order.',
-    '        Jo URL mile, wo copy kar lein — chatbot order isi URL par bhejega.',
-    '',
-    'STEP 3: Doosra module: Google Sheets -> Add a Row.',
-    '        Apna Google account connect karein, sheet select karein,',
-    '        aur ye fields map karein:',
-    '          Order Ref  ->  order_ref',
-    '          Customer   ->  customer_name',
-    '          Phone      ->  phone',
-    '          Address    ->  address',
-    '          Items      ->  items',
-    '          Total      ->  total',
-    '          Payment    ->  payment',
-    '          Status     ->  status',
-    '',
-    'STEP 4: Teesra module: HTTP -> Make a request (WhatsApp ke liye),',
-    '        ya apni WhatsApp service ka module lagayen.',
-    '        Restaurant ke number par ye message bhejein:',
-    '        "Naya order {{order_ref}}: {{items}} — Total Rs {{total}}.',
-    '         {{customer_name}}, {{phone}}, {{address}}"',
-    '',
-    'STEP 5: Scenario ko ON karein. Webhook URL chatbot mein lagayen.',
-    '        Ab har order: Sheet mein save + restaurant ko WhatsApp, khud-ba-khud.',
-    '',
-    'ORDER DATA (chatbot ye bhejta hai):',
-    '{',
-    '  "order_ref": "ZB-4821",',
-    '  "customer_name": "Ali Raza",',
-    '  "phone": "03001234567",',
-    '  "address": "House 12, Block C, Gulberg, Lahore",',
-    '  "items": "2 x Zinger Burger, 1 x Loaded Fries",',
-    '  "subtotal": 1320,',
-    '  "delivery_fee": 150,',
-    '  "total": 1470,',
-    '  "payment": "Cash on Delivery",',
-    '  "status": "New Order"',
-    '}'
-  ].join('\n');
-  downloadFile('zaiqa-bites-make-com-steps.txt',txt,'text/plain');
-}
-var webhookUrl='https://hook.eu1.make.com/ldm81ca832v6113dqdzh57mz4xxkd8';
-function hookStatus(msg,ok){
-  var el=$('hookStatus'); el.textContent=msg;
-  el.classList.toggle('ok',!!ok);
-}
-function connectWebhook(){
-  var v=$('webhookUrl').value.trim();
-  if(v.indexOf('•')>-1){
-    hookStatus('✓ Connected — Make.com webhook tayyar hai. Har confirm order seedha automation ko bheja jayega.',true);
-    return;
-  }
-  if(!/^https?:\/\/.+\..+/.test(v)){
-    hookStatus('Sahi webhook URL likhein — https:// se shuru hona chahiye.',false); return;
-  }
-  webhookUrl=v;
-  hookStatus('✓ Webhook connect ho gaya. Ab har confirm order ka data yahan bheja jayega.',true);
-  toast('Webhook connect ho gaya');
-}
+/* Order confirm hote hi data yahan se automation (n8n / Make.com) ko bheja
+   jata hai. Ye sirf code ke andar hai, page par kuch nazar nahi aata.
+   Apna webhook URL lagana ho to neeche wali line mein likh dein. */
+var webhookUrl='';
 function sendToWebhook(payload){
   if(!webhookUrl)return Promise.resolve(false);
   return fetch(webhookUrl,{
     method:'POST',
     headers:{'Content-Type':'text/plain;charset=UTF-8'},
     body:JSON.stringify(payload)
-  }).then(function(r){
-    hookStatus(r.ok?'✓ Aakhri order ('+payload.order_ref+') automation ko bhej diya gaya.'
-                   :'Order bhejne mein masla aya (status '+r.status+') — webhook URL check karein.',r.ok);
-    return r.ok;
-  }).catch(function(){
-    hookStatus('Order automation ko nahi bheja ja saka — internet ya webhook URL check karein.',false);
-    return false;
-  });
-}
-function testWebhook(){
-  if(!webhookUrl)connectWebhook();
-  if(!webhookUrl)return;
-  hookStatus('Test order bheja ja raha hai…',false);
-  sendToWebhook({
-    order_ref:'ZB-TEST',customer_name:'Test Customer',phone:'03001234567',
-    address:'House 12, Block C, Gulberg, Lahore',
-    items:'2 x Zinger Burger, 1 x Loaded Fries',
-    subtotal:1320,delivery_fee:150,total:1470,
-    payment:'Cash on Delivery',status:'Test Order'
-  }).then(function(ok){
-    if(ok)toast('Test order bhej diya — n8n/Make mein check karein');
-  });
-}
-function copyPayload(){
-  var t=$('payloadBox').textContent.trim();
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(t).then(function(){toast('Order data copy ho gaya')},
-      function(){toast('Copy nahi hua — data select karke copy karein')});
-  }else toast('Copy nahi hua — data select karke copy karein');
+  }).then(function(r){return r.ok;}).catch(function(){return false;});
 }
 
 /* ================= init ================= */
 renderCats(); renderMenu(); renderCart();
-$('webhookUrl').value='https://hook.eu1.make.com/••••••••••••';
-hookStatus('✓ Connected — Make.com webhook tayyar hai. Har confirm order seedha automation ko bheja jayega.',true);
-setTimeout(function(){
-  botSay('Assalam-o-Alaikum! Main <b>Zaiqa Assistant</b> hoon. Yahan chat mein order kar sakte hain, ya oopar <b>Call</b> daba kar bol kar bhi.\n\nMasalan likhein: <b>“2 Zinger Burger aur 1 Loaded Fries chahiye”</b>',DEFAULT_CHIPS);
-},400);
+if(window.speechSynthesis)speechSynthesis.getVoices();
 </script>
 </body>
 </html>
